@@ -58,10 +58,11 @@ normalize_version() {
 }
 
 latest_release_version() {
+  # /releases/latest 不包含 prerelease，改用 releases 列表取最新（含 prerelease）
   local tag=""
-  tag="$(curl -fsSL --retry 3 --connect-timeout 10 "https://api.github.com/repos/${REPO_SLUG}/releases/latest" \
+  tag="$(curl -fsSL --retry 3 --connect-timeout 10 "https://api.github.com/repos/${REPO_SLUG}/releases?per_page=1" \
     | sed -nE 's/.*"tag_name"[[:space:]]*:[[:space:]]*"v?([^"]+)".*/\1/p' | head -1 || true)"
-  [ -n "$tag" ] || err "无法获取最新版本号: https://api.github.com/repos/${REPO_SLUG}/releases/latest"
+  [ -n "$tag" ] || err "无法获取最新版本号: https://api.github.com/repos/${REPO_SLUG}/releases?per_page=1"
   printf "%s\n" "$tag"
 }
 
