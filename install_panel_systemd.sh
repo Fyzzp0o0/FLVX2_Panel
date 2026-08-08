@@ -22,7 +22,7 @@ set -euo pipefail
 
 # ---------- 配置 ----------
 REPO_BRANCH="${REPO_BRANCH:-beta}"                     # 2.0.7-beta 开发版分支
-REPO_URL="${REPO_URL:-https://github.com/bqlpfy/flux-panel.git}"
+REPO_URL="${REPO_URL:-https://github.com/Fyzzp0o0/FLVX2_Panel.git}"
 INSTALL_DIR="${INSTALL_DIR:-/opt/flux-panel}"          # 源码目录
 DEPLOY_DIR="${INSTALL_DIR}/deploy"                     # 部署目录(jar/日志)
 WWW_DIR="${WWW_DIR:-/var/www/flux}"                    # 前端静态文件
