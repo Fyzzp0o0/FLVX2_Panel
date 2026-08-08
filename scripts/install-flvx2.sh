@@ -98,8 +98,9 @@ install_base_deps() {
   if [ -n "$need" ]; then
     echo "[INFO] 安装系统依赖: $need"
     export DEBIAN_FRONTEND=noninteractive
+    # fonts-dejavu-core/fontconfig：TAC 验证码 FontCache 依赖系统字体，缺省会启动崩溃
     apt-get update -qq
-    apt-get install -y -qq curl tar openssl postgresql nginx >/dev/null
+    apt-get install -y -qq curl tar openssl postgresql nginx fonts-dejavu-core fontconfig >/dev/null
   fi
 }
 
