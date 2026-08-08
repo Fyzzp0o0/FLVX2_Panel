@@ -78,7 +78,7 @@ CREATE TABLE IF NOT EXISTS tunnel (
 CREATE TABLE IF NOT EXISTS chain_tunnel (
     id BIGSERIAL PRIMARY KEY,
     tunnel_id BIGINT NOT NULL ,
-    chain_type VARCHAR(10) NOT NULL,
+    chain_type VARCHAR(10),
     node_id BIGINT NOT NULL ,
     port BIGINT,
     strategy VARCHAR(10),

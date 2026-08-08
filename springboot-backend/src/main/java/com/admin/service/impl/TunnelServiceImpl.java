@@ -65,6 +65,7 @@ public class TunnelServiceImpl extends ServiceImpl<TunnelMapper, Tunnel> impleme
         List<Long> node_ids = new ArrayList<>();
         for (ChainTunnel in_node : tunnelDto.getInNodeId()) {
             node_ids.add(in_node.getNodeId());
+            in_node.setChainType(1); // 入口节点
             chainTunnels.add(in_node);
 
             Node node = nodeService.getById(in_node.getNodeId());
@@ -84,6 +85,7 @@ public class TunnelServiceImpl extends ServiceImpl<TunnelMapper, Tunnel> impleme
                     Integer nodePort = getNodePort(chain_node.getNodeId());
                     chain_node.setPort(nodePort);
                     chain_node.setInx(inx); // 设置转发链序号
+                    chain_node.setChainType(2); // 转发链节点
                     chainTunnels.add(chain_node);
                 }
                 inx++; // 每一跳递增
@@ -95,6 +97,7 @@ public class TunnelServiceImpl extends ServiceImpl<TunnelMapper, Tunnel> impleme
                 nodes.put(node.getId(), node);
                 Integer nodePort = getNodePort(out_node.getNodeId());
                 out_node.setPort(nodePort);
+                out_node.setChainType(3); // 出口节点
                 chainTunnels.add(out_node);
             }
 
