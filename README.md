@@ -28,6 +28,34 @@
 └─────────────────────────────┘                                └──────────────────────────┘
 ```
 
+## ⚡ 免编译一键安装（推荐）
+
+> 无需本地编译：直接下载 GitHub Releases 预编译产物（admin.jar + 前端 dist + 节点内核二进制）。
+
+```bash
+# 安装面板（自动装 JDK21 + PostgreSQL + nginx + systemd 服务）
+curl -fsSL https://raw.githubusercontent.com/Fyzzp0o0/FLVX2_Panel/main/scripts/install-flvx2.sh | bash -s -- install
+
+# 安装节点内核（面板创建节点后，用节点密钥执行）
+NODE_SECRET=<面板中创建的节点密钥> NODE_PANEL_ADDR=<面板IP>:6365 \
+  curl -fsSL https://raw.githubusercontent.com/Fyzzp0o0/FLVX2_Panel/main/scripts/install-flvx2.sh | bash -s -- install-agent
+
+# 升级面板 / 卸载
+curl -fsSL .../scripts/install-flvx2.sh | bash -s -- upgrade
+curl -fsSL .../scripts/install-flvx2.sh | bash -s -- uninstall
+```
+
+| 环境变量 | 默认 | 说明 |
+|------|------|------|
+| `PORT` | `6366` | 面板 Web 端口 |
+| `WITH_NGINX` | `1` | 是否代装并配置 nginx |
+| `DB_NAME/DB_USER/DB_PASSWORD` | `flvx2` / `flvx2` / 随机 | PostgreSQL 配置 |
+| `NODE_SECRET` | 空 | 节点密钥（install-agent 必填） |
+| `FLVX2_TARGET_VERSION` | latest release | 指定安装版本 |
+
+预编译产物发布在 [GitHub Releases](https://github.com/Fyzzp0o0/FLVX2_Panel/releases)：
+`flvx2-panel-v<版本>.tar.gz`（面板包）、`flvx2-agent-linux-amd64/arm64`（节点内核）。
+
 ## 🚀 快速部署（Debian 12 / Ubuntu 22.04+）
 
 ### 一键安装（面板 + 节点内核）
